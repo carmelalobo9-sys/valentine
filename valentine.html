@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>A Valentine's Day</title>
+    <style>
+        body {
+            margin: 0;
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background-color: #fff0f3;
+            font-family: 'Courier New', Courier, monospace; /* Classic typewriter font */
+            overflow: hidden;
+        }
+
+        /* The Button */
+        #startBtn {
+            padding: 20px 40px;
+            font-size: 22px;
+            background-color: #ff4d6d;
+            color: white;
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            box-shadow: 0 10px 20px rgba(255, 77, 109, 0.3);
+            transition: all 0.3s ease;
+            z-index: 10;
+        }
+
+        #startBtn:hover { transform: scale(1.1); background-color: #ff758f; }
+
+        /* The Surprise Container */
+        #surprise-container {
+            display: none; 
+            text-align: center;
+            animation: popIn 0.8s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards;
+        }
+
+        @keyframes popIn {
+            0% { opacity: 0; transform: scale(0.5); }
+            100% { opacity: 1; transform: scale(1); }
+        }
+
+        h1 { color: #c9184a; font-size: 3rem; margin-bottom: 0px; }
+
+        .bouquet {
+            font-size: 100px;
+            margin: 10px 0;
+            display: inline-block;
+            animation: bounce 2s infinite;
+        }
+
+        @keyframes bounce {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-15px); }
+        }
+
+        /* Typing Area */
+        #typing-text {
+            color: #ff4d6d;
+            font-size: 1.5rem;
+            font-weight: bold;
+            min-height: 1.6em;
+            max-width: 80vw;
+            margin: 0 auto;
+        }
+
+        /* Cursor blinking effect */
+        .cursor {
+            display: inline-block;
+            width: 10px;
+            background-color: #ff4d6d;
+            margin-left: 5px;
+            animation: blink 0.7s infinite;
+        }
+
+        @keyframes blink {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0; }
+        }
+
+        /* Falling Hearts */
+        .heart {
+            position: fixed;
+            top: -20px;
+            color: #ff4d6d;
+            z-index: 5;
+            animation: fall linear forwards;
+        }
+
+        @keyframes fall {
+            to { transform: translateY(105vh) rotate(360deg); opacity: 0; }
+        }
+    </style>
+</head>
+<body>
+
+    <button id="startBtn">Click for a surprise 💌</button>
+
+    <div id="surprise-container">
+        <h1>Happy Valentine's Day!</h1>
+        <div class="bouquet">💐🌹🌷</div>
+        <div id="typing-text"></div><span class="cursor" id="cursor">|</span>
+    </div>
+
+    <script>
+        const btn = document.getElementById('startBtn');
+        const container = document.getElementById('surprise-container');
+        const typingElement = document.getElementById('typing-text');
+        const cursor = document.getElementById('cursor');
+
+        // EDIT YOUR MESSAGE HERE:
+        const message = "I Love You! bulingling Thank you for being my happy place ❤️";
+
+        btn.addEventListener('click', () => {
+            btn.style.display = 'none';
+            container.style.display = 'block';
+            
+            // Start heart rain
+            setInterval(createHeart, 250);
+
+            // Start typing effect
+            typeWriter(message, 0);
+        });
+
+        function typeWriter(text, i) {
+            if (i < text.length) {
+                typingElement.innerHTML += text.charAt(i);
+                setTimeout(() => typeWriter(text, i + 1), 70); // Adjust speed here (higher = slower)
+            } else {
+                // Keep the cursor blinking or hide it when done
+                // cursor.style.display = 'none'; 
+            }
+        }
+
+        function createHeart() {
+            const heart = document.createElement('div');
+            heart.classList.add('heart');
+            const types = ['❤️', '💖', '💝', '💕'];
+            heart.innerHTML = types[Math.floor(Math.random() * types.length)];
+            heart.style.left = Math.random() * 100 + 'vw';
+            heart.style.animationDuration = (Math.random() * 2 + 3) + 's';
+            heart.style.fontSize = (Math.random() * 20 + 15) + 'px';
+            document.body.appendChild(heart);
+            setTimeout(() => heart.remove(), 5000);
+        }
+    </script>
+</body>
+</html>
